@@ -1,0 +1,4 @@
+node_modules/
+release-build/
+*.log
+.DS_Store
