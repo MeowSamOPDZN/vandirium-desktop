@@ -2,10 +2,6 @@
 
 Vandirium, your personal AI assistant powered by MNAI 6, as a Windows desktop app.
 
-This is the Electron wrapper for the Vandirium web app at
-https://vandiriumappurlexe.vercel.app/. The app loads the live site, so it
-stays current without rebuilding the installer. No auto-updater.
-
 ## Download
 
 Get the installer from the
