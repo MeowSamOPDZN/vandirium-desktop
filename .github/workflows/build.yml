@@ -1,0 +1,51 @@
+name: Build Windows installer
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Package Electron app
+        run: npm run package
+
+      - name: Install NSIS
+        run: choco install nsis -y
+
+      - name: Build installer
+        run: npm run installer
+
+      # Code signing via SignPath, enabled once the project is approved.
+      # Needs repo secrets SIGNPATH_ORGANIZATION_ID and SIGNPATH_API_TOKEN.
+      - name: Submit for code signing
+        if: ${{ secrets.SIGNPATH_ORGANIZATION_ID != '' }}
+        uses: signpath/github-action-submit-signing-request@v1
+        with:
+          api-token: ${{ secrets.SIGNPATH_API_TOKEN }}
+          organization-id: ${{ secrets.SIGNPATH_ORGANIZATION_ID }}
+          project-slug: 'vandirium-desktop'
+          signing-policy-slug: 'release-signing'
+          artifact-configuration-slug: 'windows-exe'
+          github-artifact-id: ${{ steps.upload.outputs.artifact-id }}
+          wait-for-completion: true
+          output-artifact-path: 'Vandirium-Setup-1.1.0-signed.exe'
+
+      - name: Upload installer
+        id: upload
+        uses: actions/upload-artifact@v4
+        with:
+          name: Vandirium-Setup-1.1.0
+          path: Vandirium-Setup-1.1.0.exe
