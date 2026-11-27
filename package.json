@@ -1,0 +1,21 @@
+{
+  "author": "MeowSamOPDZN Studio",
+  "dependencies": {
+    "@electron/packager": "^20.3.0",
+    "@nut-tree-fork/nut-js": "^4.2.6",
+    "electron": "^45.0.0",
+    "playwright-core": "^1.65.1"
+  },
+  "description": "Vandirium, your personal AI assistant powered by MNAI 6.",
+  "keywords": [],
+  "license": "MIT",
+  "main": "main.js",
+  "name": "vandirium",
+  "productName": "Vandirium",
+  "scripts": {
+    "start": "electron .",
+    "package": "electron-packager . Vandirium --platform=win32 --arch=x64 --out=release-build --icon=Vandirium.ico --overwrite --app-version=1.1.0",
+    "installer": "makensis ../installer.nsi"
+  },
+  "version": "1.1.0"
+}
