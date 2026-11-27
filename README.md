@@ -19,6 +19,12 @@ first install because the installer is not yet code signed; click
 "More info" then "Run anyway". Code signing via the SignPath Foundation
 is in progress.
 
+Free code signing provided by SignPath.io, certificate by SignPath Foundation.
+
+Signing policy: only CI-built artifacts from tagged releases of this
+public repo are submitted for signing; no locally-built binaries are
+ever signed.
+
 ## Desktop Agent Bridge
 
 Version 1.1.0 adds the Vandirium Desktop Agent Bridge. The web app can
